@@ -1,0 +1,371 @@
+---
+/**
+ * Histography-style field: every prophet is a column on an ordered axis; the bright
+ * dot is the prophet, the small dots stacked above are the episodes of his story.
+ * Drag / wheel to pan, pinch / ctrl+wheel to zoom, hover (or tap) for a preview card.
+ */
+import { t, type Locale } from '../i18n/ui';
+
+export interface TimelineItem {
+  id: string;
+  order: number;
+  name: string;
+  arabic: string;
+  honorific: string;
+  hook: string;
+  url: string | null;
+  thumb: string[] | null;
+  episodes: { id: string; title: string }[];
+}
+
+interface Props { locale: Locale; items: TimelineItem[] }
+const { locale, items } = Astro.props;
+
+const labels = {
+  read: t(locale, 'readStory'),
+  soon: t(locale, 'comingSoon'),
+  episodes: t(locale, 'episodes'),
+};
+---
+<div class="field" data-locale={locale}>
+  <svg class="field-svg" role="img" aria-label={t(locale, 'prophetsTitle')}></svg>
+  <div class="minimap" aria-hidden="true">
+    <div class="minimap-track"></div>
+    <div class="minimap-window"></div>
+  </div>
+  <p class="hint">{t(locale, 'dragHint')}</p>
+
+  <article class="card" hidden>
+    <div class="card-art"></div>
+    <div class="card-body">
+      <p class="card-order"></p>
+      <h2 class="card-title"><span class="card-name"></span> <span class="card-hon"></span></h2>
+      <p class="card-arabic arabic"></p>
+      <p class="card-hook"></p>
+      <p class="card-ep-label">{labels.episodes}</p>
+      <ol class="card-eps"></ol>
+      <a class="card-cta" href="#"></a>
+    </div>
+  </article>
+
+  <!-- Crawlable / screen-reader list of every prophet -->
+  <nav class="sr-only" aria-label={t(locale, 'prophetsTitle')}>
+    <ol>
+      {items.map((p) => (
+        <li>{p.url ? <a href={p.url}>{p.name} {p.honorific} — {p.hook}</a> : <span>{p.name} {p.honorific} — {t(locale, 'comingSoon')}</span>}</li>
+      ))}
+    </ol>
+  </nav>
+
+  <script type="application/json" class="field-data" set:html={JSON.stringify({ items, labels })} />
+</div>
+
+<style>
+  .field { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
+  .field-svg { width: 100%; height: 100%; display: block; cursor: grab; }
+  .field-svg:active { cursor: grabbing; }
+  .hint {
+    position: absolute; bottom: 44px; inset-inline: 0; text-align: center; margin: 0;
+    font-size: .78rem; color: var(--muted); pointer-events: none; letter-spacing: .02em;
+  }
+  .minimap { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); width: min(520px, 70vw); height: 16px; cursor: pointer; }
+  .minimap-track {
+    position: absolute; inset: 7px 0; border-radius: 2px;
+    background: repeating-linear-gradient(90deg, rgba(243,233,210,.35) 0 1px, transparent 1px calc(100% / 25));
+  }
+  .minimap-window {
+    position: absolute; top: 0; bottom: 0; border-radius: 4px;
+    border: 1px solid var(--gold); background: var(--gold-soft);
+  }
+
+  .card {
+    position: absolute; z-index: 5; width: 300px; pointer-events: auto;
+    background: rgba(19, 26, 43, .92); backdrop-filter: blur(14px);
+    border: 1px solid rgba(232, 182, 76, .35); border-radius: var(--radius);
+    box-shadow: 0 20px 60px rgba(0,0,0,.55); overflow: hidden;
+    animation: pop .18s ease-out;
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.98); } }
+  .card-art { position: relative; height: 130px; background: radial-gradient(circle at 50% 30%, #2a3456, #0b0f1a); }
+  .card-art :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card-art :global(.glyph) {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: var(--font-arabic); font-size: 3.4rem; color: var(--gold); opacity: .85;
+    text-shadow: 0 0 30px rgba(232,182,76,.5);
+  }
+  .card-body { padding: 14px 16px 16px; }
+  .card-order { margin: 0; font-size: .72rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .card-title { margin: 2px 0 0; font-family: var(--font-story); font-size: 1.35rem; font-weight: 600; line-height: 1.3; }
+  .card-hon { font-size: .8em; color: var(--gold); font-weight: 400; }
+  .card-arabic { margin: 0; color: var(--parchment-dim); font-size: 1.1rem; }
+  .card-hook { margin: 8px 0 10px; font-size: .9rem; color: var(--parchment-dim); }
+  .card-ep-label { margin: 0 0 4px; font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .card-eps { margin: 0 0 12px; padding-inline-start: 1.2em; font-size: .84rem; }
+  .card-eps :global(li.active) { color: var(--gold); }
+  .card-cta {
+    display: inline-block; padding: .45em 1em; border-radius: 999px; font-size: .85rem;
+    background: var(--gold); color: var(--ink); text-decoration: none; font-weight: 600;
+  }
+  .card-cta.disabled { background: transparent; color: var(--muted); border: 1px dashed var(--muted); pointer-events: none; }
+
+  @media (max-width: 640px) {
+    .card { position: fixed; left: 12px !important; right: 12px; top: auto !important; bottom: 76px; width: auto; display: grid; grid-template-columns: 110px 1fr; }
+    .card[hidden] { display: none; }
+    .card-art { height: auto; min-height: 100%; }
+    .card-eps, .card-ep-label, .card-arabic { display: none; }
+    .hint { bottom: 40px; }
+  }
+
+  /* SVG elements are created by the script, so styles must be global */
+  :global(.col-hit) { fill: transparent; }
+  :global(.col.active .col-hit) { fill: rgba(232, 182, 76, .05); }
+  :global(.stem) { stroke: rgba(243, 233, 210, .16); stroke-width: 1; }
+  :global(.ep-dot) { fill: var(--parchment-dim); opacity: .55; transition: opacity .15s, r .15s; }
+  :global(.col.has-story .ep-dot) { fill: var(--gold); opacity: .7; }
+  :global(.main-dot) { fill: var(--parchment-dim); }
+  :global(.col.has-story .main-dot) { fill: var(--gold); filter: url(#glow); }
+  :global(.col.active .ep-dot), :global(.col.active .main-dot) { opacity: 1; }
+  :global(.ep-dot.hot) { fill: #fff !important; }
+  :global(.halo) { fill: none; stroke: var(--gold); stroke-width: 1; opacity: .6; transform-box: fill-box; transform-origin: center; animation: halo 2.4s ease-out infinite; }
+  @keyframes halo { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+  :global(.axis-line) { stroke: rgba(243, 233, 210, .25); }
+  :global(.tick) { stroke: rgba(243, 233, 210, .3); }
+  :global(.label) { fill: var(--parchment-dim); font-size: 13px; font-family: var(--font-ui); }
+  :global(.col.active .label), :global(.col.has-story .label) { fill: var(--parchment); }
+  :global(html[dir='rtl'] .label) { font-family: var(--font-arabic); font-size: 17px; fill: var(--gold); }
+  :global(.label-ar) { fill: var(--gold); font-family: var(--font-arabic); font-size: 18px; opacity: .75; }
+  :global(.order) { fill: var(--muted); font-size: 10px; font-family: var(--font-ui); }
+</style>
+
+<script>
+  import { select } from 'd3-selection';
+  import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
+  import { scaleLinear } from 'd3-scale';
+
+  type Item = {
+    id: string; order: number; name: string; arabic: string; honorific: string; hook: string;
+    url: string | null; thumb: string[] | null; episodes: { id: string; title: string }[];
+  };
+
+  for (const root of document.querySelectorAll<HTMLElement>('.field')) init(root);
+
+  function init(root: HTMLElement) {
+    const { items, labels } = JSON.parse(root.querySelector('.field-data')!.textContent!) as {
+      items: Item[]; labels: { read: string; soon: string; episodes: string };
+    };
+    const rtl = document.documentElement.dir === 'rtl';
+    const svgEl = root.querySelector<SVGSVGElement>('.field-svg')!;
+    const svg = select(svgEl);
+    const card = root.querySelector<HTMLElement>('.card')!;
+    const miniWin = root.querySelector<HTMLElement>('.minimap-window')!;
+    const mini = root.querySelector<HTMLElement>('.minimap')!;
+
+    svg.append('defs').html(
+      '<filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    );
+    const gAxis = svg.append('g');
+    const gCols = svg.append('g');
+
+    let W = 0, H = 0, axisY = 0;
+    const n = items.length;
+    const x0 = scaleLinear().domain([0.5, n + 0.5]);
+    let transform: ZoomTransform = zoomIdentity;
+    let active: string | null = null;
+    let pinned = false;
+
+    const zoomer = zoom<SVGSVGElement, unknown>()
+      .scaleExtent([1, 6])
+      .filter((e: any) => (e.type === 'wheel' ? true : !e.button))
+      .wheelDelta((e: WheelEvent) => -e.deltaY * (e.deltaMode === 1 ? 0.05 : e.deltaMode ? 1 : 0.002) * (e.ctrlKey ? 10 : 1))
+      .on('zoom', (e) => { transform = e.transform; render(); });
+
+    svg.call(zoomer as any);
+    // Plain wheel / trackpad swipe pans horizontally; ctrl/⌘ + wheel (or pinch) zooms.
+    svg.on('wheel.zoom', null);
+    svgEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (e.ctrlKey || e.metaKey) {
+        const [px, py] = [e.offsetX, e.offsetY];
+        zoomer.scaleBy(svg as any, Math.pow(2, -e.deltaY * 0.01), [px, py]);
+      } else {
+        const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        zoomer.translateBy(svg as any, -d / transform.k, 0);
+      }
+    }, { passive: false });
+    svg.on('dblclick.zoom', null);
+
+    function layout() {
+      W = svgEl.clientWidth; H = svgEl.clientHeight;
+      axisY = Math.round(H * 0.68);
+      const pad = Math.min(80, W * 0.06);
+      x0.range(rtl ? [W - pad, pad] : [pad, W - pad]);
+      zoomer.extent([[0, 0], [W, H]]).translateExtent([[0, 0], [W, H]]);
+    }
+
+    function colWidth() { return Math.abs(x0(2) - x0(1)) * transform.k; }
+
+    function render() {
+      const xs = transform.rescaleX(x0);
+      const cw = colWidth();
+      const rotate = !rtl && cw < 70;
+      const epGap = Math.max(12, Math.min(22, (axisY - 140) / 7));
+
+      gAxis.selectAll('*').remove();
+      gAxis.append('line').attr('class', 'axis-line').attr('x1', 0).attr('x2', W).attr('y1', axisY).attr('y2', axisY);
+
+      const cols = gCols.selectAll<SVGGElement, Item>('g.col').data(items, (d: any) => d.id);
+      const enter = cols.enter().append('g').attr('class', (d) => `col${d.url ? ' has-story' : ''}`);
+      enter.append('rect').attr('class', 'col-hit');
+      enter.append('line').attr('class', 'stem');
+      enter.append('line').attr('class', 'tick');
+      enter.selectAll('circle.ep-dot').data((d) => d.episodes.map((e, i) => ({ ...e, i, parent: d }))).enter()
+        .append('circle').attr('class', 'ep-dot').attr('r', 4.5);
+      enter.filter((d) => !!d.url).append('circle').attr('class', 'halo').attr('r', 10);
+      enter.append('circle').attr('class', 'main-dot');
+      enter.append('text').attr('class', 'label-ar').attr('text-anchor', 'middle');
+      enter.append('text').attr('class', 'label');
+      enter.append('text').attr('class', 'order').attr('text-anchor', 'middle');
+
+      const all = enter.merge(cols as any);
+      all.classed('active', (d) => d.id === active)
+        .attr('transform', (d) => `translate(${xs(d.order)},0)`);
+      all.select('rect.col-hit').attr('x', -cw / 2).attr('width', cw).attr('y', 60).attr('height', H - 60);
+      all.select('line.stem').attr('y1', (d) => axisY - 30).attr('y2', (d) => axisY - 30 - d.episodes.length * epGap);
+      all.select('line.tick').attr('y1', axisY - 4).attr('y2', axisY + 4);
+      all.selectAll<SVGCircleElement, { i: number }>('circle.ep-dot').attr('cx', 0).attr('cy', (e) => axisY - 30 - (e.i + 1) * epGap);
+      all.select('circle.main-dot').attr('cy', axisY - 30).attr('r', (d) => (d.url ? 10 : 7));
+      all.select('circle.halo').attr('cy', axisY - 30);
+      all.select('text.label-ar').attr('y', (d) => axisY - 30 - d.episodes.length * epGap - 18).text((d) => d.arabic)
+        .style('opacity', rtl || cw < 34 ? 0 : 0.75); // in Urdu/Arabic the name label below is already in Arabic script
+      all.select('text.order').attr('y', axisY + 18).text((d) => d.order);
+      all.select('text.label')
+        .text((d) => d.name)
+        .attr('text-anchor', rotate ? (rtl ? 'start' : 'end') : 'middle')
+        .attr('transform', rotate ? `translate(0, ${axisY + 30}) rotate(-50)` : `translate(0, ${axisY + (rtl ? 44 : 36)})`);
+
+      // minimap window
+      const visibleFrom = Math.max(0, -transform.x / transform.k / W);
+      const visibleTo = Math.min(1, (W - transform.x) / transform.k / W);
+      miniWin.style.left = `${visibleFrom * 100}%`;
+      miniWin.style.width = `${(visibleTo - visibleFrom) * 100}%`;
+      mini.style.display = transform.k > 1.01 ? '' : 'none';
+    }
+
+    // ---------- preview card ----------
+    function fillCard(d: Item, hotEp: string | null) {
+      card.querySelector('.card-order')!.textContent = `#${d.order}`;
+      card.querySelector('.card-name')!.textContent = d.name;
+      card.querySelector('.card-hon')!.textContent = d.honorific;
+      card.querySelector('.card-arabic')!.textContent = d.arabic;
+      card.querySelector('.card-hook')!.textContent = d.hook;
+      const art = card.querySelector('.card-art')!;
+      art.innerHTML = d.thumb
+        ? d.thumb.map((src) => `<img src="${src}" alt="" loading="lazy">`).join('')
+        : `<span class="glyph">${d.arabic}</span>`;
+      const ol = card.querySelector('.card-eps')!;
+      ol.innerHTML = '';
+      for (const e of d.episodes) {
+        const li = document.createElement('li');
+        li.textContent = e.title;
+        if (e.id === hotEp) li.className = 'active';
+        ol.append(li);
+      }
+      const cta = card.querySelector<HTMLAnchorElement>('.card-cta')!;
+      if (d.url) {
+        cta.href = hotEp ? `${d.url}#${hotEp}` : d.url;
+        cta.textContent = labels.read + (rtl ? ' ←' : ' →');
+        cta.classList.remove('disabled');
+      } else {
+        cta.removeAttribute('href');
+        cta.textContent = labels.soon;
+        cta.classList.add('disabled');
+      }
+    }
+
+    function showCard(d: Item, hotEp: string | null, px: number, py: number) {
+      active = d.id;
+      fillCard(d, hotEp);
+      card.hidden = false;
+      const rect = root.getBoundingClientRect();
+      const cw = card.offsetWidth, ch = card.offsetHeight;
+      let left = px + 24;
+      if (left + cw > rect.width - 12) left = px - cw - 24;
+      let top = Math.max(70, Math.min(py - ch / 2, rect.height - ch - 70));
+      card.style.left = `${Math.max(12, left)}px`;
+      card.style.top = `${top}px`;
+      gCols.selectAll<SVGCircleElement, any>('circle.ep-dot').classed('hot', (e) => e.parent.id === d.id && e.id === hotEp);
+      render();
+    }
+
+    function hideCard() {
+      if (pinned) return;
+      active = null;
+      card.hidden = true;
+      gCols.selectAll('circle.ep-dot').classed('hot', false);
+      render();
+    }
+
+    const isTouch = matchMedia('(hover: none)').matches;
+
+    function eventInfo(e: PointerEvent | MouseEvent) {
+      const target = e.target as Element;
+      const g = target.closest('g.col') as SVGGElement | null;
+      if (!g) return null;
+      const d = select<SVGGElement, Item>(g).datum();
+      const ep = target.classList.contains('ep-dot') ? (select(target).datum() as any).id as string : null;
+      const r = root.getBoundingClientRect();
+      return { d, ep, x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    if (!isTouch) {
+      svgEl.addEventListener('pointermove', (e) => {
+        const info = eventInfo(e);
+        if (info) { pinned = false; showCard(info.d, info.ep, info.x, info.y); }
+        else if (!card.matches(':hover')) hideCard();
+      });
+      svgEl.addEventListener('pointerleave', () => setTimeout(() => { if (!card.matches(':hover')) hideCard(); }, 80));
+      card.addEventListener('pointerleave', hideCard);
+    }
+
+    // Click / tap: on desktop go straight to the story, on touch the first tap opens the card.
+    let downAt: [number, number] | null = null;
+    svgEl.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; });
+    svgEl.addEventListener('click', (e) => {
+      if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return; // was a drag
+      const info = eventInfo(e);
+      if (!info) { pinned = false; hideCard(); return; }
+      if (!isTouch && info.d.url) {
+        location.href = info.ep ? `${info.d.url}#${info.ep}` : info.d.url;
+        return;
+      }
+      pinned = true;
+      showCard(info.d, info.ep, info.x, info.y);
+    });
+
+    mini.addEventListener('click', (e) => {
+      const r = mini.getBoundingClientRect();
+      const f = (e.clientX - r.left) / r.width;
+      zoomer.translateTo(svg as any, f * W, H / 2);
+    });
+
+    function fit() {
+      layout();
+      // Small screens: start zoomed in at Adam so dots are tappable, then the reader pans.
+      const k = W < 700 ? Math.min(4, 25 / Math.max(5, W / 70)) : 1;
+      const startX = rtl ? W - (W / k) / 2 : (W / k) / 2;
+      svg.call(zoomer.transform as any, zoomIdentity.translate(W / 2, 0).scale(k).translate(-startX, 0));
+      render();
+    }
+
+    new ResizeObserver(() => { layout(); render(); }).observe(svgEl);
+    fit();
+
+    // Keyboard: arrows pan
+    root.tabIndex = 0;
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') zoomer.translateBy(svg as any, -80 / transform.k, 0);
+      if (e.key === 'ArrowLeft') zoomer.translateBy(svg as any, 80 / transform.k, 0);
+      if (e.key === 'Escape') { pinned = false; hideCard(); }
+    });
+  }
+</script>

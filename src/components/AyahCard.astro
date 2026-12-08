@@ -1,0 +1,35 @@
+---
+import type { Ayah } from '../lib/quran';
+import { translationCredit } from '../lib/quran';
+import { t, type Locale } from '../i18n/ui';
+interface Props { ayah: Ayah; locale: Locale }
+const { ayah, locale } = Astro.props;
+const range = ayah.from === ayah.to ? `${ayah.from}` : `${ayah.from}–${ayah.to}`;
+---
+<blockquote class="ayah reveal" cite={`https://quran.com/${ayah.surah}/${ayah.from}${ayah.to !== ayah.from ? `-${ayah.to}` : ''}`}>
+  <p class="ar arabic" lang="ar">{ayah.arabic}</p>
+  {ayah.translation && <p class="tr">{ayah.translation}</p>}
+  <footer>
+    <span>{t(locale, 'quran')} {ayah.surahTranslit} ({ayah.surah}:{range}) · <span class="arabic" lang="ar">{ayah.surahName}</span></span>
+    {translationCredit[locale] && <small>{translationCredit[locale]}</small>}
+  </footer>
+</blockquote>
+<style>
+  .ayah {
+    position: relative; margin: 28px auto; padding: 26px 26px 30px; max-width: 620px;
+    border-radius: var(--radius); text-align: center;
+    background: linear-gradient(180deg, rgba(243,233,210,.07), rgba(243,233,210,.02));
+    border: 1px solid rgba(232,182,76,.35);
+    box-shadow: 0 0 60px rgba(232,182,76,.08) inset;
+  }
+  .ayah::before, .ayah::after {
+    content: '۞'; position: absolute; top: -14px; color: var(--gold); background: var(--ink);
+    padding: 0 8px; font-size: 1.2rem; inset-inline-start: 50%; transform: translateX(-50%);
+  }
+  .ayah::after { top: auto; bottom: -14px; }
+  .ar { margin: 0; font-size: clamp(1.45rem, 3.8vw, 1.9rem); line-height: 2.1; color: #fff5dc; }
+  .tr { margin: 14px 0 0; font-family: var(--font-story); font-style: italic; font-size: 1.02rem; color: var(--parchment-dim); }
+  html[lang='ur'] .tr { font-style: normal; font-size: 1.05rem; line-height: 2.3; }
+  footer { margin-top: 14px; font-size: .78rem; color: var(--muted); display: grid; gap: 2px; }
+  footer .arabic { font-size: 1rem; }
+</style>

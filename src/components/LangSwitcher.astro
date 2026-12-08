@@ -1,0 +1,17 @@
+---
+import { locales, localeMeta, type Locale } from '../i18n/ui';
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+---
+<nav class="langs" aria-label="Language">
+  {locales.map((l) => (
+    <a href={`/${l}${path}`} hreflang={l} lang={l} class:list={['chip', { on: l === locale }]} aria-current={l === locale ? 'true' : undefined}>
+      {localeMeta[l].name}
+    </a>
+  ))}
+</nav>
+<style>
+  .langs { display: flex; gap: 6px; }
+  .chip { padding: .25em .75em; font-size: .8rem; }
+  .chip.on { border-color: var(--gold); color: var(--gold); }
+</style>

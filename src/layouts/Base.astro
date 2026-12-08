@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import { locales, localeMeta, t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Path without the locale prefix, e.g. "/" or "/prophets/musa/" */
+  path: string;
+  ogImage?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+  bodyClass?: string;
+}
+
+const { locale, title, description, path, ogImage = '/og/default.png', type = 'website', jsonLd, bodyClass } = Astro.props;
+const { dir, htmlLang } = localeMeta[locale];
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(`/${locale}${path}`, site).href;
+const fullTitle = `${title} · ${t(locale, 'siteName')}`;
+const og = new URL(ogImage, site).href;
+---
+<!doctype html>
+<html lang={htmlLang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(`/${l}${path}`, site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(`/en${path}`, site).href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b0f1a" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:locale" content={htmlLang} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

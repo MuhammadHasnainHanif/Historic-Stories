@@ -1,0 +1,18 @@
+---
+// Root: send visitors to their language if we have it, otherwise English.
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Historic Stories</title>
+    <link rel="canonical" href="/en/" />
+    <meta http-equiv="refresh" content="0; url=/en/" />
+    <script is:inline>
+      var pref = (navigator.languages || [navigator.language]).map(function (l) { return (l || '').slice(0, 2); });
+      var lang = pref.find(function (l) { return l === 'en' || l === 'ur' || l === 'ar'; }) || 'en';
+      location.replace('/' + lang + '/');
+    </script>
+  </head>
+  <body><a href="/en/">Historic Stories</a></body>
+</html>

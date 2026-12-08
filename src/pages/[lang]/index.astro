@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import TimelineField, { type TimelineItem } from '../../components/TimelineField.astro';
+import CategoryBar from '../../components/CategoryBar.astro';
+import LangSwitcher from '../../components/LangSwitcher.astro';
+import { locales, lt, t, type Locale } from '../../i18n/ui';
+import { prophets, honorific } from '../../data/prophets';
+import { storiesByProphet, storyPath } from '../../lib/stories';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const stories = await storiesByProphet();
+
+const items: TimelineItem[] = prophets.map((p) => {
+  const story = stories.get(p.id);
+  return {
+    id: p.id,
+    order: p.order,
+    name: lt(p.name, locale),
+    arabic: p.arabic,
+    honorific: honorific(p, locale),
+    hook: lt(p.hook, locale),
+    url: story ? storyPath(locale, p.id) : null,
+    thumb: story ? story.data.cover.layers.slice(0, 2) : null,
+    episodes: p.episodes.map((e) => ({ id: e.id, title: lt(e.title, locale) })),
+  };
+});
+
+const title = t(locale, 'prophetsTitle');
+---
+<Base
+  locale={locale}
+  title={title}
+  description={`${t(locale, 'prophetsSubtitle')}. ${t(locale, 'tagline')}`}
+  path="/"
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    inLanguage: locale,
+    hasPart: items.filter((i) => i.url).map((i) => ({ '@type': 'Article', headline: i.name, url: i.url })),
+  }}
+  bodyClass="home"
+>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <a class="logo" href={`/${locale}/`}>{t(locale, 'siteName')}</a>
+        <h1>{title}</h1>
+        <p class="sub">{t(locale, 'prophetsSubtitle')}</p>
+        <p class="note">{t(locale, 'orderNote')}</p>
+      </div>
+      <LangSwitcher locale={locale} path="/" />
+    </header>
+    <main class="stage">
+      <div class="nebula" aria-hidden="true"></div>
+      <TimelineField locale={locale} items={items} />
+    </main>
+    <CategoryBar locale={locale} />
+  </div>
+</Base>
+
+<style>
+  :global(body.home) { overflow: hidden; overscroll-behavior: none; }
+  .app { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); }
+  .top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    padding: 18px clamp(16px, 3vw, 36px) 0; position: relative; z-index: 3; pointer-events: none;
+  }
+  .top > * { pointer-events: auto; }
+  .logo { font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); text-decoration: none; }
+  h1 { margin: 6px 0 0; font-family: var(--font-story); font-weight: 600; font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.15; }
+  .sub { margin: 4px 0 0; color: var(--parchment-dim); font-size: .95rem; }
+  .note { margin: 2px 0 0; color: var(--muted); font-size: .75rem; }
+  html[lang='ur'] .logo, html[lang='ar'] .logo { letter-spacing: 0; font-size: 1rem; }
+  .stage { position: relative; min-height: 0; overflow: hidden; }
+  .nebula {
+    position: absolute; inset: -10%; pointer-events: none;
+    background:
+      radial-gradient(40% 35% at 30% 55%, rgba(60, 80, 140, .22), transparent 70%),
+      radial-gradient(35% 30% at 70% 45%, rgba(232, 182, 76, .10), transparent 70%);
+    animation: drift 30s ease-in-out infinite alternate;
+  }
+  @keyframes drift { to { transform: translate3d(3%, -2%, 0) scale(1.05); } }
+  @media (max-width: 640px) {
+    .top { flex-direction: column-reverse; gap: 8px; }
+    .note { display: none; }
+  }
+</style>

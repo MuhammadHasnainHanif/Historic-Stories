@@ -1,0 +1,41 @@
+---
+import { t, type Locale, type UIKey } from '../i18n/ui';
+interface Props { locale: Locale; active?: string }
+const { locale, active = 'prophets' } = Astro.props;
+const sections: { id: string; key: UIKey; ready: boolean }[] = [
+  { id: 'prophets', key: 'sectionProphets', ready: true },
+  { id: 'wars', key: 'sectionWars', ready: false },
+  { id: 'politics', key: 'sectionPolitics', ready: false },
+  { id: 'epidemics', key: 'sectionEpidemics', ready: false },
+  { id: 'disasters', key: 'sectionDisasters', ready: false },
+];
+---
+<nav class="cats" aria-label="Sections">
+  {sections.map((s) => s.ready ? (
+    <a class:list={['cat', { on: s.id === active }]} href={`/${locale}/`} aria-current={s.id === active ? 'page' : undefined}>
+      <span class="dot"></span>{t(locale, s.key)}
+    </a>
+  ) : (
+    <span class="cat soon" title={t(locale, 'comingSoon')} aria-disabled="true">
+      <span class="dot"></span>{t(locale, s.key)}<small>{t(locale, 'comingSoon')}</small>
+    </span>
+  ))}
+</nav>
+<style>
+  .cats {
+    display: flex; gap: 4px; justify-content: center; min-width: 0; flex-wrap: nowrap; overflow-x: auto;
+    padding: 10px 12px; border-top: 1px solid rgba(243,233,210,.08);
+    background: rgba(11,15,26,.85); backdrop-filter: blur(10px); scrollbar-width: none;
+  }
+  .cat {
+    display: inline-flex; align-items: center; gap: .5em; white-space: nowrap;
+    padding: .4em .9em; border-radius: 999px; font-size: .82rem; text-decoration: none;
+    color: var(--parchment-dim); letter-spacing: .03em; text-transform: uppercase;
+  }
+  .cat .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .cat.on { color: var(--ink); background: var(--gold); }
+  .cat.soon { opacity: .45; cursor: default; }
+  .cat small { font-size: .62rem; text-transform: none; letter-spacing: 0; opacity: .8; }
+  html[lang='ur'] .cat, html[lang='ar'] .cat { text-transform: none; font-size: .95rem; }
+  @media (max-width: 760px) { .cats { justify-content: flex-start; } .cat small { display: none; } }
+</style>

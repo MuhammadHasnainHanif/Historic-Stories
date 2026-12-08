@@ -1,0 +1,60 @@
+---
+import AyahCard from './AyahCard.astro';
+import type { Ayah } from '../lib/quran';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  index: number;
+  panel: {
+    art: { layers: string[]; alt: string };
+    shape: 'square' | 'wide' | 'tall';
+    narration: string[];
+  };
+  ayah?: Ayah;
+  /** Language of the narration text (may differ from the page while a translation is pending). */
+  textLang: string;
+}
+const { locale, index, panel, ayah, textLang } = Astro.props;
+const depth = ['bg', 'mid', 'fg'];
+---
+<figure class:list={['panel', `shape-${panel.shape}`]} data-panel={index}>
+  <div class="art" role="img" aria-label={panel.art.alt}>
+    {panel.art.layers.map((src, i) => (
+      <img class={`layer layer-${depth[i] ?? 'fg'}`} src={src} alt="" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" data-depth={i} />
+    ))}
+    <div class="vignette"></div>
+    <button class="share-panel chip" type="button" aria-label={t(locale, 'sharePanel')} title={t(locale, 'sharePanel')}>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1Z"/></svg>
+    </button>
+  </div>
+  {panel.narration.length > 0 && (
+    <figcaption lang={textLang} dir={textLang === 'en' ? 'ltr' : 'rtl'}>
+      {panel.narration.map((line) => <p class="box reveal">{line}</p>)}
+    </figcaption>
+  )}
+</figure>
+{ayah && <AyahCard ayah={ayah} locale={locale} />}
+
+<style>
+  .panel { margin: 0 auto 10px; max-width: 720px; position: relative; }
+  .art {
+    position: relative; overflow: hidden; border-radius: 6px; background: #000;
+    aspect-ratio: 4 / 5; box-shadow: 0 30px 80px rgba(0,0,0,.45);
+  }
+  .shape-wide .art { aspect-ratio: 16 / 9; }
+  .shape-tall .art { aspect-ratio: 9 / 16; max-height: 120vh; }
+  .layer { position: absolute; left: 0; width: 100%; top: -8%; height: 116%; object-fit: cover; will-change: transform; }
+  .vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 120px rgba(0,0,0,.55); }
+  .share-panel { position: absolute; top: 10px; inset-inline-end: 10px; padding: .45em; opacity: 0; transition: opacity .2s; }
+  .panel:hover .share-panel, .share-panel:focus-visible { opacity: 1; }
+  @media (hover: none) { .share-panel { opacity: .85; } }
+  figcaption { position: relative; margin-top: -48px; padding: 0 18px; display: grid; gap: 10px; z-index: 2; }
+  .box {
+    margin: 0; max-width: 520px; padding: 14px 18px; border-radius: 4px;
+    background: var(--parchment); color: #241a10; font-family: var(--font-story); font-size: 1.06rem; line-height: 1.6;
+    box-shadow: 4px 4px 0 rgba(0,0,0,.45); border: 2px solid #241a10;
+  }
+  .box:nth-child(even) { justify-self: end; }
+  figcaption[dir='rtl'] .box { font-family: var(--font-story); }
+</style>

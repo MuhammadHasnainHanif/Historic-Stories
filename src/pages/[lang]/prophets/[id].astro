@@ -1,0 +1,202 @@
+---
+import Base from '../../../layouts/Base.astro';
+import LangSwitcher from '../../../components/LangSwitcher.astro';
+import StoryPanel from '../../../components/StoryPanel.astro';
+import { locales, lt, t, type Locale } from '../../../i18n/ui';
+import { prophets, prophetById, honorific } from '../../../data/prophets';
+import { storiesByProphet, storyFor, storyPath } from '../../../lib/stories';
+import { getAyah } from '../../../lib/quran';
+
+export async function getStaticPaths() {
+  const stories = await storiesByProphet();
+  return locales.flatMap((lang) => [...stories.keys()].map((id) => ({ params: { lang, id } })));
+}
+
+const locale = Astro.params.lang as Locale;
+const id = Astro.params.id!;
+const found = await storyFor(id, locale);
+if (!found) return Astro.redirect(`/${locale}/`);
+const { story, translated } = found;
+const data = story.data;
+const prophet = prophetById.get(data.prophet);
+if (!prophet) throw new Error(`Story ${story.id} names unknown prophet "${data.prophet}"`);
+const textLang = translated ? locale : 'en';
+
+// Validate episode ids against the prophet data so the timeline's episode dots always link correctly.
+for (const ch of data.chapters) {
+  if (!prophet.episodes.some((e) => e.id === ch.episode)) {
+    throw new Error(`Story ${story.id}: chapter episode "${ch.episode}" is not listed in src/data/prophets.ts`);
+  }
+}
+
+const name = lt(prophet.name, locale);
+const hon = honorific(prophet, locale);
+const titleLocalized = translated ? data.title : `${name} ${hon}`;
+const subtitle = translated ? data.subtitle : lt(prophet.hook, locale);
+
+// Neighbours (by traditional order), regardless of whether their story exists yet.
+const all = await storiesByProphet();
+const prev = prophets.find((p) => p.order === prophet.order - 1);
+const next = prophets.find((p) => p.order === prophet.order + 1);
+const neighbour = (p: typeof prev) =>
+  p && { name: `${lt(p.name, locale)} ${honorific(p, locale)}`, url: all.has(p.id) ? storyPath(locale, p.id) : null };
+
+const url = new URL(storyPath(locale, id), Astro.site).href;
+let panelIndex = 0;
+---
+<Base
+  locale={locale}
+  title={titleLocalized}
+  description={translated ? data.description : subtitle}
+  path={`/prophets/${id}/`}
+  ogImage={`/og/${id}.png`}
+  type="article"
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: titleLocalized,
+    description: data.description,
+    inLanguage: textLang,
+    image: new URL(`/og/${id}.png`, Astro.site).href,
+    url,
+    isPartOf: { '@type': 'CollectionPage', name: t(locale, 'prophetsTitle'), url: new URL(`/${locale}/`, Astro.site).href },
+    citation: data.sources,
+  }}
+  bodyClass="story"
+>
+  <header class="bar">
+    <a class="chip" href={`/${locale}/`}>{locale === 'en' ? '←' : '→'} {t(locale, 'backToTimeline')}</a>
+    <span class="bar-title">{name} <span class="hon">{hon}</span></span>
+    <div class="bar-end">
+      <LangSwitcher locale={locale} path={`/prophets/${id}/`} />
+    </div>
+    <div class="progress" aria-hidden="true">
+      <div class="progress-fill"></div>
+      {data.chapters.map((ch, i) => <a class="progress-mark" href={`#${ch.episode}`} data-chapter={ch.episode} title={ch.title} style={`--i:${i}`}></a>)}
+    </div>
+  </header>
+
+  <main class="reader" data-share-url={url} data-site={t(locale, 'siteName')} data-copied={t(locale, 'copied')}>
+    <section class="hero">
+      <div class="hero-art" role="img" aria-label={data.cover.alt}>
+        {data.cover.layers.map((src, i) => <img class={`hero-layer`} data-depth={i} src={src} alt="" fetchpriority={i === 0 ? 'high' : 'auto'} />)}
+      </div>
+      <div class="hero-text">
+        <p class="hero-arabic arabic" lang="ar">{prophet.arabic} <span>{prophet.id === 'muhammad' ? 'ﷺ' : 'عليه السلام'}</span></p>
+        <h1 lang={textLang}>{titleLocalized}</h1>
+        <p class="hero-sub" lang={textLang}>{subtitle}</p>
+        <p class="hero-cue">{t(locale, 'scrollToBegin')} <span aria-hidden="true">↓</span></p>
+      </div>
+    </section>
+
+    <aside class="respect">{t(locale, 'noDepiction')}</aside>
+    {!translated && <aside class="pending">{t(locale, 'translationPending')}</aside>}
+
+    {data.chapters.map((ch, ci) => (
+      <section class="chapter" id={ch.episode} data-chapter={ch.episode}>
+        <header class="chapter-card reveal">
+          <p>{t(locale, 'chapter')} {ci + 1}</p>
+          <h2 lang={textLang}>{translated ? ch.title : lt(prophet.episodes.find((e) => e.id === ch.episode)!.title, locale)}</h2>
+        </header>
+        {ch.panels.map((panel) => (
+          <StoryPanel locale={locale} index={panelIndex++} panel={panel} ayah={panel.ayah ? getAyah(panel.ayah, locale) : undefined} textLang={textLang} />
+        ))}
+      </section>
+    ))}
+
+    <section class="end">
+      {data.lessons.length > 0 && (
+        <div class="lessons reveal" lang={textLang}>
+          <h2>{t(locale, 'lessons')}</h2>
+          <ol>{data.lessons.map((l) => <li>{l}</li>)}</ol>
+        </div>
+      )}
+
+      <div class="share-story">
+        <p>{t(locale, 'shareStory')}</p>
+        <div class="share-row">
+          <a class="chip" target="_blank" rel="noopener" href={`https://wa.me/?text=${encodeURIComponent(`${titleLocalized} — ${url}`)}`}>WhatsApp</a>
+          <a class="chip" target="_blank" rel="noopener" href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(titleLocalized)}`}>X</a>
+          <a class="chip" target="_blank" rel="noopener" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}>Facebook</a>
+          <button class="chip copy-link" type="button">🔗 {t(locale, 'share')}</button>
+        </div>
+      </div>
+
+      <nav class="neighbours">
+        {[['prev', neighbour(prev)], ['next', neighbour(next)]].map(([kind, n]: any) => n && (
+          n.url
+            ? <a class={`nb ${kind}`} href={n.url}><small>{t(locale, kind === 'prev' ? 'previous' : 'next')}</small>{n.name}</a>
+            : <span class={`nb ${kind} soon`}><small>{t(locale, kind === 'prev' ? 'previous' : 'next')} · {t(locale, 'comingSoon')}</small>{n.name}</span>
+        ))}
+      </nav>
+
+      <div class="sources" lang="en">
+        <h3>{t(locale, 'sources')}</h3>
+        <ul>{data.sources.map((s) => <li>{s}</li>)}</ul>
+        {data.note && <p>{data.note}</p>}
+      </div>
+    </section>
+  </main>
+  <div class="toast" role="status" hidden></div>
+</Base>
+
+<style>
+  .bar {
+    position: fixed; top: 0; inset-inline: 0; z-index: 10; display: flex; align-items: center; gap: 12px;
+    padding: 10px clamp(12px, 3vw, 28px) 14px; background: linear-gradient(rgba(11,15,26,.9), rgba(11,15,26,0));
+  }
+  .bar-title { flex: 1; text-align: center; font-family: var(--font-story); font-size: 1rem; opacity: 0; transition: opacity .3s; }
+  .bar.scrolled .bar-title { opacity: 1; }
+  .hon { color: var(--gold); font-size: .85em; }
+  .progress { position: absolute; left: 0; right: 0; bottom: 4px; height: 3px; background: rgba(243,233,210,.08); }
+  .progress-fill { position: absolute; inset-block: 0; inset-inline-start: 0; width: 0; background: var(--gold); }
+  .progress-mark { position: absolute; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink-3); border: 1px solid var(--gold); transform: translateX(-50%); }
+  .progress-mark.on { background: var(--gold); }
+  @media (max-width: 640px) { .bar-end { display: none; } }
+
+  .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; display: grid; align-items: end; }
+  .hero-art { position: absolute; inset: 0; }
+  .hero-layer { position: absolute; left: 0; top: -5%; width: 100%; height: 110%; object-fit: cover; will-change: transform; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,26,.15) 30%, rgba(11,15,26,.95)); }
+  .hero-text { position: relative; z-index: 2; padding: 0 clamp(18px, 6vw, 80px) 9vh; max-width: 900px; }
+  .hero-arabic { margin: 0; font-size: clamp(3.5rem, 12vw, 7rem); line-height: 1.1; color: var(--gold); text-shadow: 0 0 40px rgba(232,182,76,.45); }
+  .hero-arabic span { font-size: .3em; color: var(--parchment-dim); }
+  h1 { margin: 4px 0 0; font-family: var(--font-story); font-weight: 600; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.15; }
+  .hero-sub { margin: 10px 0 0; font-family: var(--font-story); font-size: 1.15rem; color: var(--parchment-dim); max-width: 36em; }
+  .hero-cue { margin: 28px 0 0; color: var(--gold); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+  .hero-cue span { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(6px); } }
+
+  .reader { padding-bottom: 60px; }
+  .respect, .pending {
+    max-width: 620px; margin: 24px auto; padding: 12px 18px; border-radius: 10px; font-size: .85rem;
+    color: var(--parchment-dim); border: 1px dashed rgba(243,233,210,.2); text-align: center;
+  }
+  .pending { border-color: rgba(232,182,76,.4); color: var(--gold); }
+  .chapter { padding: 0 12px; scroll-margin-top: 60px; }
+  .chapter-card { text-align: center; padding: 16vh 0 10vh; }
+  .chapter-card p { margin: 0; color: var(--gold); letter-spacing: .3em; text-transform: uppercase; font-size: .8rem; }
+  .chapter-card h2 { margin: 8px 0 0; font-family: var(--font-story); font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 600; }
+  html[lang='ur'] .chapter-card p, html[lang='ar'] .chapter-card p { letter-spacing: 0; font-size: 1rem; }
+
+  .end { max-width: 720px; margin: 0 auto; padding: 12vh 18px 0; }
+  .lessons { padding: 28px; border-radius: var(--radius); background: var(--parchment); color: #241a10; box-shadow: 6px 6px 0 rgba(0,0,0,.4); }
+  .lessons h2 { margin: 0 0 12px; font-family: var(--font-story); }
+  .lessons li { margin: 8px 0; font-family: var(--font-story); }
+  .share-story { margin: 40px 0; text-align: center; }
+  .share-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .neighbours { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .nb { display: grid; padding: 16px; border-radius: 12px; border: 1px solid rgba(243,233,210,.15); text-decoration: none; font-family: var(--font-story); font-size: 1.15rem; }
+  .nb small { font-family: var(--font-ui); color: var(--muted); font-size: .75rem; }
+  .nb.next { text-align: end; grid-column: 2; }
+  .nb.soon { opacity: .55; }
+  a.nb:hover { border-color: var(--gold); }
+  .sources { margin-top: 40px; font-size: .85rem; color: var(--muted); }
+  .sources h3 { color: var(--parchment-dim); font-size: .9rem; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 20; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 600; }
+</style>
+
+<script>
+  import { initReader } from '../../../scripts/reader';
+  initReader();
+</script>
