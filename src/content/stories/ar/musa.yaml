@@ -1,0 +1,324 @@
+# Musa (AS) — Arabic translation of ../en/musa.yaml.
+# Structure (art, ayah references, episodes) must match the English file.
+# Machine-drafted translation: needs review by a native speaker.
+section: prophets
+prophet: musa
+title: موسى عليه السلام — العصا والبحر
+subtitle: رضيعٌ أُلقي في اليمّ، كبر ليقف أمام أعتى ملوك الأرض.
+description: 'قصة نبي الله موسى عليه السلام من القرآن الكريم في حكاية مصوّرة: النيل، ومدين، وفرعون، وانفلاق البحر، والعجل الذهبي.'
+cover:
+  layers:
+  - /art/musa/cover/bg.svg
+  - /art/musa/cover/mid.svg
+  - /art/musa/cover/fg.svg
+  alt: جداران شاهقان من ماء البحر تحت ضوء القمر، وبينهما طريقٌ يابس.
+  prompt: Two towering walls of sea water parted by a dry seabed path, moonlight from above, tiny distant crowd of faceless travellers at the far end, epic scale.
+chapters:
+- episode: the-nile
+  title: التابوت في اليمّ
+  panels:
+  - art:
+      layers:
+      - /art/musa/01/bg.svg
+      - /art/musa/01/mid.svg
+      - /art/musa/01/fg.svg
+      alt: أهرامات ومعابد على ضفاف النيل عند الغروب.
+      prompt: Ancient Egypt at dusk, pyramids and temple pylons along the Nile, palm trees, labourers as tiny faceless silhouettes hauling stone.
+    shape: wide
+    narration:
+    - مصر القديمة. على ضفاف النيل ارتفعت المعابد والآثار، وفوقها جميعًا حكم فرعون.
+    - 'قسّم الناس فرقًا، وأذلّ فرقةً منهم: بني إسرائيل.'
+    ayah: '28:4'
+  - art:
+      layers:
+      - /art/musa/02/bg.svg
+      - /art/musa/02/mid.svg
+      - /art/musa/02/fg.svg
+      alt: مشاعل الجنود تتحرك ليلًا بين بيوت الطين في قرية مظلمة.
+      prompt: Night in a mud-brick village, a line of soldiers' torches winding between houses, long shadows, tension, no faces visible.
+    narration:
+    - كان جنوده يطوفون على البيوت بيتًا بيتًا، يقتلون كل مولودٍ ذكرٍ من بني إسرائيل.
+    - وفي أحد تلك البيوت، وُلد للتوّ طفلٌ صغير.
+  - art:
+      layers:
+      - /art/musa/03/bg.svg
+      - /art/musa/03/mid.svg
+      - /art/musa/03/fg.svg
+      alt: سراجٌ مضيء في نافذة بيتٍ صغير على ضفة النهر.
+      prompt: A small mud-brick house by the river at night, one warm oil lamp in the window, soft divine light falling from the sky onto the roof.
+    narration:
+    - خافت عليه أمّه خوفًا شديدًا، فألهمها الله أمرًا.
+    ayah: '28:7'
+  - art:
+      layers:
+      - /art/musa/04/bg.svg
+      - /art/musa/04/mid.svg
+      - /art/musa/04/fg.svg
+      alt: صندوقٌ خشبي صغير يطفو بين قصب النيل عند الفجر.
+      prompt: A small closed wooden chest floating on the Nile among papyrus reeds at dawn, mist on the water, gentle current lines.
+    shape: tall
+    narration:
+    - فوضعته في تابوتٍ وألقته في النهر.
+    - وحمله التيّار بعيدًا… نحو قصر الرجل الذي يريد قتله.
+    ayah: '28:10'
+  - art:
+      layers:
+      - /art/musa/05/bg.svg
+      - /art/musa/05/mid.svg
+      - /art/musa/05/fg.svg
+      alt: قصبٌ طويل على ضفة النهر وآثار أقدام صغيرة في الطين.
+      prompt: Riverbank with tall papyrus reeds, small footprints in wet mud following the water's edge, the chest visible far away on the river.
+    narration:
+    - 'قالت لأخته: «اتبعيه». فراحت الفتاة تتبع التابوت على الشاطئ من بعيد، دون أن يشعر بها أحد.'
+    ayah: '28:11'
+  - art:
+      layers:
+      - /art/musa/06/bg.svg
+      - /art/musa/06/mid.svg
+      - /art/musa/06/fg.svg
+      alt: درجات القصر تنحدر إلى النهر، والصندوق راسٍ على أدناها.
+      prompt: Grand Egyptian palace water-steps with lotus columns, the small chest resting on the lowest step, morning light, servants as distant faceless silhouettes.
+    shape: wide
+    narration:
+    - وبلغ التابوت قصر فرعون نفسه، فالتقطه آلُ فرعون من الماء.
+    - ونظرت امرأة فرعون إلى الطفل وقالت —
+    ayah: '28:9'
+  - art:
+      layers:
+      - /art/musa/07/bg.svg
+      - /art/musa/07/mid.svg
+      - /art/musa/07/fg.svg
+      alt: مهدٌ فارغ يغمره ضوءٌ دافئ في غرفةٍ بسيطة.
+      prompt: A simple woven cradle in a humble room, bathed in soft warm light from a window, sense of relief and peace.
+    narration:
+    - 'لكنّ الطفل رفض كل المرضعات. فتقدّمت أخته: «هل أدلّكم على أهل بيتٍ يكفلونه لكم؟»'
+    - وهكذا رُدّ إلى أمّه، ليكبر في قصر عدوّه، في رعاية أحبّ الناس إليه.
+    ayah: '28:13'
+- episode: madyan
+  title: الخروج إلى مدين
+  panels:
+  - art:
+      layers:
+      - /art/musa/08/bg.svg
+      - /art/musa/08/mid.svg
+      - /art/musa/08/fg.svg
+      alt: شارعٌ في المدينة وقت الظهيرة، وجرّة ماءٍ مكسورة على الأرض.
+      prompt: Ancient Egyptian city street at noon, harsh light, empty market stalls, a cracked clay jar on the ground, dust in the air, no people in focus.
+    narration:
+    - وبلغ موسى أشُدّه، فآتاه الله حكمًا وعلمًا.
+    - 'وذات يومٍ وجد في المدينة رجلين يقتتلان: أحدهما من قومه والآخر من قوم فرعون. فضرب المصريَّ ضربةً واحدة، فمات.'
+    - لم يكن يقصد قتله، فرجع إلى ربّه من فوره.
+    ayah: '28:16'
+  - art:
+      layers:
+      - /art/musa/09/bg.svg
+      - /art/musa/09/mid.svg
+      - /art/musa/09/fg.svg
+      alt: آثار أقدامٍ وحيدة تعبر الكثبان نحو الأفق.
+      prompt: Vast empty desert dunes under a blazing sky, a single line of footprints leading to the horizon, heat haze.
+    shape: wide
+    narration:
+    - وجاءه الخبر بأنّ كبار القوم يتآمرون على قتله، فخرج من المدينة وحيدًا إلى الصحراء.
+    ayah: 28:21-22
+  - art:
+      layers:
+      - /art/musa/10/bg.svg
+      - /art/musa/10/mid.svg
+      - /art/musa/10/fg.svg
+      alt: بئرٌ حجرية تحت شجرة ظليلة، وغنمٌ تشرب.
+      prompt: A stone well in a desert oasis, a flock of sheep drinking from a trough, a single acacia tree casting shade, warm afternoon light.
+    narration:
+    - وعند ماء مدين ازدحم الرعاة، ووقفت امرأتان جانبًا تمنعان غنمهما وتنتظران.
+    - فسقى لهما موسى، ثم انصرف إلى الظلّ ودعا —
+    ayah: '28:24'
+  - art:
+      layers:
+      - /art/musa/11/bg.svg
+      - /art/musa/11/mid.svg
+      - /art/musa/11/fg.svg
+      alt: غنمٌ تستريح على التلال تحت سماءٍ مليئة بالنجوم.
+      prompt: Rolling hills of Madyan at night, a flock of sheep resting, a sky full of stars and the Milky Way, a small tent with lamplight.
+    narration:
+    - وعرض عليه أبوهما، وهو شيخٌ كبير، العمل والمأوى. فتزوّج موسى من تلك الأسرة، وقضى سنين في مدين يرعى الغنم، بعيدًا عن مصر وعن فرعون.
+- episode: pharaoh
+  title: النار والعصا وفرعون
+  panels:
+  - art:
+      layers:
+      - /art/musa/12/bg.svg
+      - /art/musa/12/mid.svg
+      - /art/musa/12/fg.svg
+      alt: جبلٌ مظلم في الليل، وعلى سفحه نارٌ مضيئة.
+      prompt: Mount Sinai at night, cold blue darkness, a single brilliant warm fire glowing beside a tree on the mountainside, tiny campsite below.
+    shape: tall
+    narration:
+    - وبعد سنين، وبينما هو يسير بأهله في ليلةٍ باردة، رأى نارًا على جانب الجبل.
+    - 'فقال لأهله: «امكثوا هنا، لعلّي آتيكم منها بشعلة، أو أجد عند النار من يدلّنا على الطريق».'
+    ayah: '28:30'
+  - art:
+      layers:
+      - /art/musa/13/bg.svg
+      - /art/musa/13/mid.svg
+      - /art/musa/13/fg.svg
+      alt: وادٍ يغمره نورٌ هادئ حول شجرة.
+      prompt: A sacred valley floor bathed in soft white-gold light radiating from a tree, a pair of simple sandals set aside on the stones.
+    narration:
+    - وهناك، في الوادي المقدّس طُوى، كلّمه الله.
+    ayah: '20:12'
+  - art:
+      layers:
+      - /art/musa/14/bg.svg
+      - /art/musa/14/mid.svg
+      - /art/musa/14/fg.svg
+      alt: عصا خشبية على الأرض تتحوّل في النور إلى حيّةٍ تسعى.
+      prompt: A wooden shepherd's staff lying on rocky ground, transforming into a swift moving serpent, curved motion lines, glowing light around it, no person visible.
+    narration:
+    - 'سأله ربّه عمّا في يمينه، فقال: هي عصاي. فأمره أن يلقيها.'
+    ayah: 20:20-21
+  - art:
+      layers:
+      - /art/musa/15/bg.svg
+      - /art/musa/15/mid.svg
+      - /art/musa/15/fg.svg
+      alt: أشعة الفجر تسقط على طريقٍ جبلي.
+      prompt: Dawn breaking over mountains, rays of light falling across a mountain path that winds down toward Egypt in the distance.
+    narration:
+    - أمره الله أن يذهب إلى فرعون لأنه طغى. وكان موسى يعلم جيدًا إلى من يُرسَل.
+    - فسأل ربّه أن يشرح له صدره، ويحلّ عقدةً من لسانه، وأن يجعل أخاه هارون معه.
+    ayah: 20:25-29
+  - art:
+      layers:
+      - /art/musa/16/bg.svg
+      - /art/musa/16/mid.svg
+      - /art/musa/16/fg.svg
+      alt: بهوٌ عظيم بأعمدة هائلة، وعلى عرشٍ عالٍ ظلٌّ مظلم بلا ملامح.
+      prompt: A vast ancient Egyptian throne hall, colossal painted columns, a dark faceless silhouette of a king on a high golden throne, shafts of light, intimidating scale.
+    shape: wide
+    narration:
+    - ووقف الأخوان في بهو فرعون العظيم، وبلّغا الرسالة.
+    ayah: 26:16-17
+  - art:
+      layers:
+      - /art/musa/17/bg.svg
+      - /art/musa/17/mid.svg
+      - /art/musa/17/fg.svg
+      alt: تاج فرعون الذهبي من الأسفل أمام راياتٍ حمراء.
+      prompt: Low angle view of a pharaoh's tall golden crown and raised arm in silhouette, red banners, arrogant pose, face in total shadow.
+    narration:
+    - فسخر منهما فرعون، ورمى موسى بالجنون، وهدّده بالسجن… ثم أعلن —
+    ayah: '79:24'
+  - art:
+      layers:
+      - /art/musa/18/bg.svg
+      - /art/musa/18/mid.svg
+      - /art/musa/18/fg.svg
+      alt: حبالٌ على رمل الساحة تبدو كأنها أفاعٍ تتلوّى.
+      prompt: A sun-drenched arena of sand, dozens of ropes and sticks writhing like snakes, a huge faceless crowd watching from the stands, festival banners.
+    shape: wide
+    narration:
+    - وفي يوم الزينة، وأمام الناس جميعًا، جمع فرعون كبار سحرة مصر.
+    - فألقوا حبالهم وعصيّهم… فخُيّل إلى الناس أنها تتحرك.
+    ayah: 20:69
+  - art:
+      layers:
+      - /art/musa/19/bg.svg
+      - /art/musa/19/mid.svg
+      - /art/musa/19/fg.svg
+      alt: صفٌّ من السحرة يخرّون سُجّدًا على الرمل.
+      prompt: A row of robed magicians bowing in prostration on the sand of the arena, seen from behind, dramatic light, their ropes lying still.
+    narration:
+    - فابتلعت العصا كل ما صنعوا. وأدرك السحرة، وهم أهل الخداع، أنّ هذا ليس سحرًا.
+    ayah: 20:70
+- episode: the-sea
+  title: انفلاق البحر
+  panels:
+  - art:
+      layers:
+      - /art/musa/20/bg.svg
+      - /art/musa/20/mid.svg
+      - /art/musa/20/fg.svg
+      alt: صفٌّ طويل من الناس يحملون أمتعتهم تحت ضوء القمر.
+      prompt: A long column of faceless travellers with bundles and animals walking out of a city under a full moon, small scale against a huge night sky.
+    shape: wide
+    narration:
+    - ثم أوحى الله إلى موسى أن يخرج ببني إسرائيل من مصر ليلًا.
+    ayah: '26:52'
+  - art:
+      layers:
+      - /art/musa/21/bg.svg
+      - /art/musa/21/mid.svg
+      - /art/musa/21/fg.svg
+      alt: شاطئ البحر عند الشروق، وغبار العربات يقترب من الخلف.
+      prompt: A sea shore at sunrise, the sea ahead, a huge dust cloud with chariots and spears approaching from the desert behind, trapped feeling.
+    shape: wide
+    narration:
+    - 'ومع شروق الشمس بلغوا البحر. ومن خلفهم ارتفعت سحابةٌ من الغبار: فرعون وجنوده أجمعون.'
+    ayah: 26:61-62
+  - art:
+      layers:
+      - /art/musa/22/bg.svg
+      - /art/musa/22/mid.svg
+      - /art/musa/22/fg.svg
+      alt: البحر منشقّ إلى جدارين شاهقين وبينهما طريقٌ يابس.
+      prompt: The sea split into two colossal towering walls of water like mountains, a dry seabed path between them, fish visible inside the water walls, light pouring down.
+    shape: tall
+    narration:
+    - وضرب موسى البحر بعصاه.
+    ayah: 26:63
+  - art:
+      layers:
+      - /art/musa/23/bg.svg
+      - /art/musa/23/mid.svg
+      - /art/musa/23/fg.svg
+      alt: أمواجٌ متلاطمة، وتاجٌ ذهبي يطفو على سطح الماء.
+      prompt: Massive waves crashing together, broken chariot wheels sinking, a golden crown floating on the churning surface, stormy light.
+    narration:
+    - فعبروا على أرضٍ يابسة، وتبعهم فرعون وجنوده… فانطبق عليهم البحر.
+    - وحين أدركه الغرق قال فرعون إنه آمن. لكنّ الأوان كان قد فات.
+    ayah: 10:92
+- episode: the-calf
+  title: الألواح والعجل
+  panels:
+  - art:
+      layers:
+      - /art/musa/24/bg.svg
+      - /art/musa/24/mid.svg
+      - /art/musa/24/fg.svg
+      alt: لوحان من الحجر يشعّان نورًا على قمة جبلٍ فوق السحاب.
+      prompt: Two stone tablets glowing with light on a mountain summit above the clouds, forty-night starry sky fading into dawn.
+    narration:
+    - وذهب موسى لميقات ربّه أربعين ليلة، واستخلف هارون على قومه.
+    - ثم عاد بالألواح، فيها هدىً ورحمة.
+    ayah: 7:145
+  - art:
+      layers:
+      - /art/musa/25/bg.svg
+      - /art/musa/25/mid.svg
+      - /art/musa/25/fg.svg
+      alt: تمثال عجلٍ ذهبي يلمع وسط مخيّمٍ في الصحراء.
+      prompt: A golden calf statue on a stone plinth in the middle of a desert tent camp, faceless crowd around it, ominous glinting light.
+    narration:
+    - لكن في غيابه، جمع رجلٌ يُدعى السامريّ حُليّ القوم، وصنع منها عجلًا له خوار.
+    ayah: 20:88
+  - art:
+      layers:
+      - /art/musa/26/bg.svg
+      - /art/musa/26/mid.svg
+      - /art/musa/26/fg.svg
+      alt: رمادٌ يتطاير فوق بحرٍ هادئ عند الشروق.
+      prompt: Calm sea at sunrise, grey ashes drifting on the wind over the water, peaceful hopeful light breaking through clouds.
+    narration:
+    - ورجع موسى غاضبًا حزينًا. فأُحرق العجل ونُثر رماده في البحر.
+    - ومع ذلك، بقي باب المغفرة مفتوحًا لمن تاب ورجع إلى الله.
+    ayah: 7:153
+lessons:
+- الطفل الذي كان فرعون يخشاه أكثر من أي أحد، تربّى في قصره هو. ولا تدبير يغلب تدبير الله.
+- حين أخطأ موسى، رجع إلى ربّه من فوره واستغفره.
+- 'قال موسى لقومه وهم محاصَرون: إنّ ربّي معي وسيهديني. فثِق بالله حين لا ترى مخرجًا.'
+- السحرة، وهم أهل الخداع، كانوا أول من عرف الحقّ حين رأوه.
+- حتى بعد الذنب العظيم، يبقى باب التوبة مفتوحًا.
+sources:
+- 'القرآن الكريم: سورة طه (٢٠)، القصص (٢٨)، الشعراء (٢٦)، الأعراف (٧)، يونس (١٠)، النازعات (٧٩)'
+- ابن كثير، تفسير القرآن العظيم — تفسير الآيات المذكورة
+- ابن كثير، قصص الأنبياء
+note: حُذفت من هذه القصة التفاصيل التي لا ترد في القرآن أو الأحاديث الصحيحة (كالأسماء والتواريخ والإسرائيليات).

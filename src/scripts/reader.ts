@@ -138,12 +138,17 @@ async function renderShareCard(panel: HTMLElement, site: string, url: string): P
   ctx.fillRect(0, 0, W, H);
 
   const artH = 980;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, W, artH);
+  ctx.clip(); // keep the art inside its frame so the caption sits on the dark band
   for (const img of panel.querySelectorAll<HTMLImageElement>('.layer')) {
     const el = await loadImage(img.currentSrc || img.src);
     const iw = el.naturalWidth || 800, ih = el.naturalHeight || 1000;
     const s = Math.max(W / iw, artH / ih);
     ctx.drawImage(el, (W - iw * s) / 2, (artH - ih * s) / 2, iw * s, ih * s);
   }
+  ctx.restore();
   const g = ctx.createLinearGradient(0, artH - 260, 0, artH);
   g.addColorStop(0, 'rgba(11,15,26,0)');
   g.addColorStop(1, 'rgba(11,15,26,1)');
@@ -156,9 +161,13 @@ async function renderShareCard(panel: HTMLElement, site: string, url: string): P
   ctx.direction = rtl ? 'rtl' : 'ltr';
   ctx.textAlign = rtl ? 'right' : 'left';
   ctx.fillStyle = '#f3e9d2';
-  ctx.font = `40px ${rtl ? 'Amiri, serif' : 'Lora, Georgia, serif'}`;
+  const lang = caption?.getAttribute('lang') ?? 'en';
+  const urdu = lang === 'ur';
+  ctx.font = urdu ? `34px "Noto Nastaliq Urdu", serif` : `40px ${rtl ? 'Amiri, serif' : 'Lora, Georgia, serif'}`;
+  const lineH = urdu ? 72 : 54; // Nastaliq needs much taller lines
   const x = rtl ? W - 64 : 64;
-  wrap(ctx, text, W - 128).slice(0, 5).forEach((line, i) => ctx.fillText(line, x, artH - 40 + i * 54));
+  const maxLines = Math.floor((H - 110 - (artH - 40)) / lineH) + 1;
+  wrap(ctx, text, W - 128).slice(0, maxLines).forEach((line, i) => ctx.fillText(line, x, artH - 40 + i * lineH));
 
   ctx.textAlign = 'left';
   ctx.direction = 'ltr';

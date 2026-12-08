@@ -130,7 +130,7 @@ let panelIndex = 0;
         ))}
       </nav>
 
-      <div class="sources" lang="en">
+      <div class="sources" lang={textLang}>
         <h3>{t(locale, 'sources')}</h3>
         <ul>{data.sources.map((s) => <li>{s}</li>)}</ul>
         {data.note && <p>{data.note}</p>}

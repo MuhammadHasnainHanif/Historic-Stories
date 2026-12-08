@@ -120,12 +120,22 @@ const labels = {
   :global(.col-hit) { fill: transparent; }
   :global(.col.active .col-hit) { fill: rgba(232, 182, 76, .05); }
   :global(.stem) { stroke: rgba(243, 233, 210, .16); stroke-width: 1; }
-  :global(.ep-dot) { fill: var(--parchment-dim); opacity: .55; transition: opacity .15s, r .15s; }
+  :global(.ep-dot) { fill: var(--parchment-dim); opacity: .55; transition: opacity .15s, r .18s ease-out, fill .15s; }
   :global(.col.has-story .ep-dot) { fill: var(--gold); opacity: .7; }
   :global(.main-dot) { fill: var(--parchment-dim); }
   :global(.col.has-story .main-dot) { fill: var(--gold); filter: url(#glow); }
   :global(.col.active .ep-dot), :global(.col.active .main-dot) { opacity: 1; }
-  :global(.ep-dot.hot) { fill: #fff !important; }
+  :global(.main-dot) { transition: r .18s ease-out; }
+  :global(.col.has-story .ep-dot), :global(.col.has-story .main-dot) { cursor: pointer; }
+  :global(.col.has-hot .ep-dot) { opacity: .35; }
+  :global(.ep-dot.hot) { fill: #fff !important; opacity: 1 !important; filter: url(#glow); }
+  :global(.col.has-story .ep-dot.hot) { fill: #ffe3a0 !important; }
+  :global(.stem-hot) { stroke: var(--gold); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+  :global(.ep-ring) { fill: none; stroke: #ffe3a0; stroke-width: 1.5; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: halo 1.4s ease-out infinite; }
+  :global(.ep-tip) { pointer-events: none; }
+  :global(.ep-tip rect) { fill: rgba(11, 15, 26, .92); stroke: rgba(232, 182, 76, .6); }
+  :global(.ep-tip text) { fill: var(--parchment); font-size: 12.5px; font-family: var(--font-ui); dominant-baseline: central; }
+  :global(html[dir='rtl'] .ep-tip text) { font-family: var(--font-arabic); font-size: 15px; }
   :global(.halo) { fill: none; stroke: var(--gold); stroke-width: 1; opacity: .6; transform-box: fill-box; transform-origin: center; animation: halo 2.4s ease-out infinite; }
   @keyframes halo { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
   :global(.axis-line) { stroke: rgba(243, 233, 210, .25); }
@@ -171,6 +181,9 @@ const labels = {
     const x0 = scaleLinear().domain([0.5, n + 0.5]);
     let transform: ZoomTransform = zoomIdentity;
     let active: string | null = null;
+    let hotEp: string | null = null;
+    let epGap = 18;
+    let cardOnRight = true;
     let pinned = false;
 
     const zoomer = zoom<SVGSVGElement, unknown>()
@@ -208,7 +221,7 @@ const labels = {
       const xs = transform.rescaleX(x0);
       const cw = colWidth();
       const rotate = !rtl && cw < 70;
-      const epGap = Math.max(12, Math.min(22, (axisY - 140) / 7));
+      epGap = Math.max(14, Math.min(24, (axisY - 140) / 7));
 
       gAxis.selectAll('*').remove();
       gAxis.append('line').attr('class', 'axis-line').attr('x1', 0).attr('x2', W).attr('y1', axisY).attr('y2', axisY);
@@ -221,19 +234,57 @@ const labels = {
       enter.selectAll('circle.ep-dot').data((d) => d.episodes.map((e, i) => ({ ...e, i, parent: d }))).enter()
         .append('circle').attr('class', 'ep-dot').attr('r', 4.5);
       enter.filter((d) => !!d.url).append('circle').attr('class', 'halo').attr('r', 10);
+      enter.append('line').attr('class', 'stem-hot');
       enter.append('circle').attr('class', 'main-dot');
+      enter.append('circle').attr('class', 'ep-ring').attr('r', 8).style('display', 'none');
       enter.append('text').attr('class', 'label-ar').attr('text-anchor', 'middle');
       enter.append('text').attr('class', 'label');
       enter.append('text').attr('class', 'order').attr('text-anchor', 'middle');
+      const tip = enter.append('g').attr('class', 'ep-tip').style('display', 'none');
+      tip.append('rect').attr('rx', 9).attr('height', 22);
+      tip.append('text');
 
       const all = enter.merge(cols as any);
       all.classed('active', (d) => d.id === active)
+        .classed('has-hot', (d) => d.id === active && hotEp !== null)
         .attr('transform', (d) => `translate(${xs(d.order)},0)`);
       all.select('rect.col-hit').attr('x', -cw / 2).attr('width', cw).attr('y', 60).attr('height', H - 60);
       all.select('line.stem').attr('y1', (d) => axisY - 30).attr('y2', (d) => axisY - 30 - d.episodes.length * epGap);
       all.select('line.tick').attr('y1', axisY - 4).attr('y2', axisY + 4);
-      all.selectAll<SVGCircleElement, { i: number }>('circle.ep-dot').attr('cx', 0).attr('cy', (e) => axisY - 30 - (e.i + 1) * epGap);
-      all.select('circle.main-dot').attr('cy', axisY - 30).attr('r', (d) => (d.url ? 10 : 7));
+      const isHot = (e: { id: string; parent: Item }) => e.parent.id === active && e.id === hotEp;
+      all.selectAll<SVGCircleElement, { i: number; id: string; parent: Item }>('circle.ep-dot')
+        .attr('cx', 0).attr('cy', (e) => axisY - 30 - (e.i + 1) * epGap)
+        .classed('hot', isHot)
+        .style('r', (e) => (isHot(e) ? '8px' : e.parent.id === active ? '5.5px' : '4.5px'));
+      all.select('circle.main-dot').attr('cy', axisY - 30)
+        .style('r', (d) => `${(d.url ? 10 : 7) + (d.id === active && hotEp === null ? 3 : 0)}px`);
+
+      // Hot episode: gold stem up to it, pulsing ring, and a label pill beside it.
+      const hotIndex = (d: Item) => (d.id === active && hotEp ? d.episodes.findIndex((e) => e.id === hotEp) : -1);
+      const hotY = (d: Item) => axisY - 30 - (hotIndex(d) + 1) * epGap;
+      all.select('line.stem-hot')
+        .style('display', (d) => (hotIndex(d) >= 0 ? null : 'none'))
+        .attr('y1', axisY - 30).attr('y2', (d) => hotY(d));
+      all.select('circle.ep-ring')
+        .style('display', (d) => (hotIndex(d) >= 0 ? null : 'none'))
+        .attr('cy', (d) => hotY(d));
+      all.select<SVGGElement>('g.ep-tip').each(function (d) {
+        const g = select(this);
+        const i = hotIndex(d);
+        if (i < 0) { g.style('display', 'none'); return; }
+        g.style('display', null);
+        const text = g.select<SVGTextElement>('text').text(d.episodes[i].title);
+        const w = text.node()!.getComputedTextLength() + 20;
+        const colX = xs(d.order);
+        // Put the pill on the side away from the preview card, or flip it if it would leave the screen.
+        let right = card.hidden ? !rtl : !cardOnRight;
+        if (right && colX + 16 + w > W) right = false;
+        if (!right && colX - 16 - w < 0) right = true;
+        const x = right ? 16 : -16 - w;
+        g.attr('transform', `translate(${x}, ${hotY(d) - 11})`);
+        g.select('rect').attr('width', w);
+        text.attr('x', w / 2).attr('y', 11).attr('text-anchor', 'middle');
+      });
       all.select('circle.halo').attr('cy', axisY - 30);
       all.select('text.label-ar').attr('y', (d) => axisY - 30 - d.episodes.length * epGap - 18).text((d) => d.arabic)
         .style('opacity', rtl || cw < 34 ? 0 : 0.75); // in Urdu/Arabic the name label below is already in Arabic script
@@ -282,26 +333,29 @@ const labels = {
       }
     }
 
-    function showCard(d: Item, hotEp: string | null, px: number, py: number) {
+    function showCard(d: Item, ep: string | null, px: number, py: number) {
+      const same = active === d.id && hotEp === ep && !card.hidden;
       active = d.id;
-      fillCard(d, hotEp);
+      hotEp = ep;
+      if (same) return; // nothing changed: keep the card still while the pointer moves
+      fillCard(d, ep);
       card.hidden = false;
       const rect = root.getBoundingClientRect();
       const cw = card.offsetWidth, ch = card.offsetHeight;
       let left = px + 24;
       if (left + cw > rect.width - 12) left = px - cw - 24;
+      cardOnRight = left > px;
       let top = Math.max(70, Math.min(py - ch / 2, rect.height - ch - 70));
       card.style.left = `${Math.max(12, left)}px`;
       card.style.top = `${top}px`;
-      gCols.selectAll<SVGCircleElement, any>('circle.ep-dot').classed('hot', (e) => e.parent.id === d.id && e.id === hotEp);
       render();
     }
 
     function hideCard() {
       if (pinned) return;
       active = null;
+      hotEp = null;
       card.hidden = true;
-      gCols.selectAll('circle.ep-dot').classed('hot', false);
       render();
     }
 
@@ -312,7 +366,13 @@ const labels = {
       const g = target.closest('g.col') as SVGGElement | null;
       if (!g) return null;
       const d = select<SVGGElement, Item>(g).datum();
-      const ep = target.classList.contains('ep-dot') ? (select(target).datum() as any).id as string : null;
+      // Snap to the nearest episode dot by height, so the reader doesn't have to hit a 9px circle.
+      const sr = svgEl.getBoundingClientRect();
+      const y = e.clientY - sr.top;
+      const slot = Math.round((axisY - 30 - y) / epGap); // 0 = prophet dot, 1.. = episodes
+      let ep: string | null = null;
+      if (slot >= 1 && slot <= d.episodes.length) ep = d.episodes[slot - 1].id;
+      else if (slot > d.episodes.length) ep = null;
       const r = root.getBoundingClientRect();
       return { d, ep, x: e.clientX - r.left, y: e.clientY - r.top };
     }

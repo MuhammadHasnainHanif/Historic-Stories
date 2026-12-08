@@ -1,0 +1,324 @@
+# Musa (AS) — Urdu translation of ../en/musa.yaml.
+# Structure (art, ayah references, episodes) must match the English file.
+# Machine-drafted translation: needs review by a native speaker.
+section: prophets
+prophet: musa
+title: موسیٰؑ — عصا اور سمندر
+subtitle: دریائے نیل میں بہایا گیا ایک بچہ، جو بڑا ہو کر روئے زمین کے سب سے طاقتور بادشاہ کے سامنے کھڑا ہوا۔
+description: قرآن کی روشنی میں حضرت موسیٰؑ کا قصہ، تصویری کہانی کی صورت میں — دریائے نیل، مدین، فرعون، سمندر کا پھٹنا اور سنہرا بچھڑا۔
+cover:
+  layers:
+  - /art/musa/cover/bg.svg
+  - /art/musa/cover/mid.svg
+  - /art/musa/cover/fg.svg
+  alt: چاند کی روشنی میں سمندر کی دو بلند دیواریں اور ان کے بیچ ایک خشک راستہ۔
+  prompt: Two towering walls of sea water parted by a dry seabed path, moonlight from above, tiny distant crowd of faceless travellers at the far end, epic scale.
+chapters:
+- episode: the-nile
+  title: دریا میں صندوق
+  panels:
+  - art:
+      layers:
+      - /art/musa/01/bg.svg
+      - /art/musa/01/mid.svg
+      - /art/musa/01/fg.svg
+      alt: شام کے وقت دریائے نیل کے کنارے اہرام اور مندر۔
+      prompt: Ancient Egypt at dusk, pyramids and temple pylons along the Nile, palm trees, labourers as tiny faceless silhouettes hauling stone.
+    shape: wide
+    narration:
+    - قدیم مصر۔ دریائے نیل کے کنارے عظیم الشان مندر اور یادگاریں کھڑی تھیں، اور ان سب پر فرعون کی حکومت تھی۔
+    - اس نے لوگوں کو گروہوں میں بانٹ رکھا تھا، اور ان میں سے ایک گروہ — بنی اسرائیل — کو اس نے کچل کر رکھ دیا تھا۔
+    ayah: '28:4'
+  - art:
+      layers:
+      - /art/musa/02/bg.svg
+      - /art/musa/02/mid.svg
+      - /art/musa/02/fg.svg
+      alt: رات کے وقت کچے مکانوں کی بستی میں سپاہیوں کی مشعلیں۔
+      prompt: Night in a mud-brick village, a line of soldiers' torches winding between houses, long shadows, tension, no faces visible.
+    narration:
+    - اس کے سپاہی گھر گھر جاتے۔ بنی اسرائیل کے ہر نومولود لڑکے کو قتل کرنے کا حکم تھا۔
+    - اور انہی گھروں میں سے ایک میں ابھی ابھی ایک بچہ پیدا ہوا تھا۔
+  - art:
+      layers:
+      - /art/musa/03/bg.svg
+      - /art/musa/03/mid.svg
+      - /art/musa/03/fg.svg
+      alt: دریا کنارے ایک چھوٹے گھر کی کھڑکی میں جلتا ہوا چراغ۔
+      prompt: A small mud-brick house by the river at night, one warm oil lamp in the window, soft divine light falling from the sky onto the roof.
+    narration:
+    - اس کی ماں سخت خوف زدہ تھی۔ تب اللہ نے اس کے دل میں ایک بات ڈال دی۔
+    ayah: '28:7'
+  - art:
+      layers:
+      - /art/musa/04/bg.svg
+      - /art/musa/04/mid.svg
+      - /art/musa/04/fg.svg
+      alt: صبح کے وقت نیل کے سرکنڈوں میں تیرتا ہوا لکڑی کا ایک چھوٹا صندوق۔
+      prompt: A small closed wooden chest floating on the Nile among papyrus reeds at dawn, mist on the water, gentle current lines.
+    shape: tall
+    narration:
+    - اس نے بچے کو ایک صندوق میں رکھا اور دریا کے حوالے کر دیا۔
+    - پانی کا بہاؤ اسے بہا لے گیا — سیدھا اُسی شخص کے محل کی طرف جو اس کی جان کا دشمن تھا۔
+    ayah: '28:10'
+  - art:
+      layers:
+      - /art/musa/05/bg.svg
+      - /art/musa/05/mid.svg
+      - /art/musa/05/fg.svg
+      alt: دریا کے کنارے اونچے سرکنڈے اور کیچڑ میں چھوٹے قدموں کے نشان۔
+      prompt: Riverbank with tall papyrus reeds, small footprints in wet mud following the water's edge, the chest visible far away on the river.
+    narration:
+    - ”اس کے پیچھے پیچھے جاؤ“، اس نے اس کی بہن سے کہا۔ لڑکی دور سے کنارے کنارے صندوق پر نظر رکھے چلتی رہی، اور کسی کو خبر نہ ہوئی۔
+    ayah: '28:11'
+  - art:
+      layers:
+      - /art/musa/06/bg.svg
+      - /art/musa/06/mid.svg
+      - /art/musa/06/fg.svg
+      alt: محل کی سیڑھیاں جو دریا میں اترتی ہیں، اور سب سے نچلی سیڑھی پر رکا ہوا صندوق۔
+      prompt: Grand Egyptian palace water-steps with lotus columns, the small chest resting on the lowest step, morning light, servants as distant faceless silhouettes.
+    shape: wide
+    narration:
+    - صندوق بہتا ہوا خود فرعون کے گھرانے تک جا پہنچا، اور انہوں نے اسے پانی سے نکال لیا۔
+    - فرعون کی بیوی نے بچے کو دیکھا اور کہا —
+    ayah: '28:9'
+  - art:
+      layers:
+      - /art/musa/07/bg.svg
+      - /art/musa/07/mid.svg
+      - /art/musa/07/fg.svg
+      alt: ایک سادہ کمرے میں نرم روشنی میں نہایا ہوا خالی جھولا۔
+      prompt: A simple woven cradle in a humble room, bathed in soft warm light from a window, sense of relief and peace.
+    narration:
+    - مگر بچے نے کسی دایہ کا دودھ قبول نہ کیا۔ تب اس کی بہن آگے بڑھی — ”کیا میں تمہیں ایک ایسا گھرانہ بتاؤں جو اس کی پرورش کرے؟“
+    - یوں وہ اپنی ماں کے پاس لوٹا دیا گیا — پلا دشمن کے محل میں، مگر اُس کی گود میں جو اسے سب سے زیادہ چاہتی تھی۔
+    ayah: '28:13'
+- episode: madyan
+  title: مدین کی طرف
+  panels:
+  - art:
+      layers:
+      - /art/musa/08/bg.svg
+      - /art/musa/08/mid.svg
+      - /art/musa/08/fg.svg
+      alt: دوپہر کے وقت شہر کی ایک گلی اور زمین پر گرا ہوا پانی کا گھڑا۔
+      prompt: Ancient Egyptian city street at noon, harsh light, empty market stalls, a cracked clay jar on the ground, dust in the air, no people in focus.
+    narration:
+    - موسیٰؑ ایک طاقتور جوان بن گئے، اور انہیں حکمت اور علم عطا ہوا۔
+    - ایک دن شہر میں انہوں نے دو آدمیوں کو لڑتے دیکھا — ایک ان کی قوم کا، دوسرا فرعون کی قوم کا۔ انہوں نے مصری کو ایک گھونسا مارا، اور وہ مر گیا۔
+    - ان کا ارادہ قتل کا نہ تھا۔ وہ فوراً اپنے رب کی طرف پلٹے۔
+    ayah: '28:16'
+  - art:
+      layers:
+      - /art/musa/09/bg.svg
+      - /art/musa/09/mid.svg
+      - /art/musa/09/fg.svg
+      alt: ویران ریتلے ٹیلوں پر افق کی طرف جاتے قدموں کے نشان۔
+      prompt: Vast empty desert dunes under a blazing sky, a single line of footprints leading to the horizon, heat haze.
+    shape: wide
+    narration:
+    - خبر آئی کہ سردار انہیں قتل کرنے کی سازش کر رہے ہیں۔ موسیٰؑ اکیلے شہر سے نکلے اور صحرا کی راہ لی۔
+    ayah: 28:21-22
+  - art:
+      layers:
+      - /art/musa/10/bg.svg
+      - /art/musa/10/mid.svg
+      - /art/musa/10/fg.svg
+      alt: سایہ دار درخت کے نیچے پتھر کا کنواں اور پانی پیتی بھیڑیں۔
+      prompt: A stone well in a desert oasis, a flock of sheep drinking from a trough, a single acacia tree casting shade, warm afternoon light.
+    narration:
+    - مدین کے کنویں پر چرواہوں کا ہجوم تھا۔ دو عورتیں اپنی بکریوں کو روکے ایک طرف کھڑی انتظار کر رہی تھیں۔
+    - موسیٰؑ نے ان کے جانوروں کو پانی پلا دیا، پھر سائے میں جا بیٹھے اور دعا کی —
+    ayah: '28:24'
+  - art:
+      layers:
+      - /art/musa/11/bg.svg
+      - /art/musa/11/mid.svg
+      - /art/musa/11/fg.svg
+      alt: ستاروں بھرے آسمان تلے پہاڑیوں پر آرام کرتی بھیڑیں۔
+      prompt: Rolling hills of Madyan at night, a flock of sheep resting, a sky full of stars and the Milky Way, a small tent with lamplight.
+    narration:
+    - ان کے والد، جو ایک بزرگ آدمی تھے، نے انہیں کام اور ٹھکانا دیا۔ موسیٰؑ نے اس خاندان میں نکاح کیا اور کئی برس مدین میں چرواہے کی حیثیت سے گزارے — مصر سے دور، فرعون سے دور۔
+- episode: pharaoh
+  title: آگ، عصا اور فرعون
+  panels:
+  - art:
+      layers:
+      - /art/musa/12/bg.svg
+      - /art/musa/12/mid.svg
+      - /art/musa/12/fg.svg
+      alt: رات کے اندھیرے میں ایک پہاڑ اور اس کی ڈھلوان پر روشن آگ۔
+      prompt: Mount Sinai at night, cold blue darkness, a single brilliant warm fire glowing beside a tree on the mountainside, tiny campsite below.
+    shape: tall
+    narration:
+    - برسوں بعد، ایک سرد رات اپنے گھر والوں کے ساتھ سفر کرتے ہوئے، موسیٰؑ نے پہاڑ کی ڈھلوان پر ایک آگ دیکھی۔
+    - ”یہیں ٹھہرو“، انہوں نے کہا، ”شاید میں تمہارے لیے کوئی انگارا لے آؤں، یا وہاں آگ کے پاس کوئی رہنمائی پا لوں۔“
+    ayah: '28:30'
+  - art:
+      layers:
+      - /art/musa/13/bg.svg
+      - /art/musa/13/mid.svg
+      - /art/musa/13/fg.svg
+      alt: ایک درخت کے گرد نرم روشنی سے جگمگاتی وادی۔
+      prompt: A sacred valley floor bathed in soft white-gold light radiating from a tree, a pair of simple sandals set aside on the stones.
+    narration:
+    - وہاں، طُویٰ کی مقدس وادی میں، اللہ نے ان سے کلام فرمایا۔
+    ayah: '20:12'
+  - art:
+      layers:
+      - /art/musa/14/bg.svg
+      - /art/musa/14/mid.svg
+      - /art/musa/14/fg.svg
+      alt: زمین پر پڑا لکڑی کا عصا جو روشنی میں ایک دوڑتے سانپ میں بدل رہا ہے۔
+      prompt: A wooden shepherd's staff lying on rocky ground, transforming into a swift moving serpent, curved motion lines, glowing light around it, no person visible.
+    narration:
+    - ”اے موسیٰ، تمہارے داہنے ہاتھ میں یہ کیا ہے؟“ — ”میرا عصا۔“ — ”اسے ڈال دو۔“
+    ayah: 20:20-21
+  - art:
+      layers:
+      - /art/musa/15/bg.svg
+      - /art/musa/15/mid.svg
+      - /art/musa/15/fg.svg
+      alt: صبح کے وقت پہاڑی راستے پر پڑتی روشنی کی کرنیں۔
+      prompt: Dawn breaking over mountains, rays of light falling across a mountain path that winds down toward Egypt in the distance.
+    narration:
+    - ”فرعون کے پاس جاؤ، وہ سرکش ہو گیا ہے۔“ موسیٰؑ خوب جانتے تھے کہ انہیں کس کے پاس بھیجا جا رہا ہے۔
+    - انہوں نے اپنے رب سے حوصلہ مانگا، صاف بیان کی قوت مانگی، اور یہ کہ ان کے بھائی ہارونؑ ان کے ساتھ کھڑے ہوں۔
+    ayah: 20:25-29
+  - art:
+      layers:
+      - /art/musa/16/bg.svg
+      - /art/musa/16/mid.svg
+      - /art/musa/16/fg.svg
+      alt: عظیم ستونوں والا دربار اور اونچے تخت پر ایک بے چہرہ سیاہ ہیولا۔
+      prompt: A vast ancient Egyptian throne hall, colossal painted columns, a dark faceless silhouette of a king on a high golden throne, shafts of light, intimidating scale.
+    shape: wide
+    narration:
+    - دونوں بھائی فرعون کے عظیم دربار میں کھڑے ہوئے اور اپنا پیغام پہنچایا۔
+    ayah: 26:16-17
+  - art:
+      layers:
+      - /art/musa/17/bg.svg
+      - /art/musa/17/mid.svg
+      - /art/musa/17/fg.svg
+      alt: سرخ جھنڈوں کے سامنے نیچے سے دکھائی دیتا فرعون کا سنہرا تاج۔
+      prompt: Low angle view of a pharaoh's tall golden crown and raised arm in silhouette, red banners, arrogant pose, face in total shadow.
+    narration:
+    - فرعون نے ان کا مذاق اڑایا، موسیٰؑ کو دیوانہ کہا، قید کی دھمکی دی — اور آخرکار اعلان کیا —
+    ayah: '79:24'
+  - art:
+      layers:
+      - /art/musa/18/bg.svg
+      - /art/musa/18/mid.svg
+      - /art/musa/18/fg.svg
+      alt: میدان کی ریت پر رسیاں جو سانپوں کی طرح بل کھاتی دکھائی دیتی ہیں۔
+      prompt: A sun-drenched arena of sand, dozens of ropes and sticks writhing like snakes, a huge faceless crowd watching from the stands, festival banners.
+    shape: wide
+    narration:
+    - جشن کے ایک دن، سب لوگوں کے سامنے، فرعون نے مصر کے سب سے بڑے جادوگر اکٹھے کیے۔
+    - انہوں نے اپنی رسیاں اور لاٹھیاں پھینکیں — اور مجمع کو وہ رینگتی ہوئی نظر آنے لگیں۔
+    ayah: 20:69
+  - art:
+      layers:
+      - /art/musa/19/bg.svg
+      - /art/musa/19/mid.svg
+      - /art/musa/19/fg.svg
+      alt: ریت پر سجدے میں گرے ہوئے لبادہ پوش لوگوں کی قطار۔
+      prompt: A row of robed magicians bowing in prostration on the sand of the arena, seen from behind, dramatic light, their ropes lying still.
+    narration:
+    - عصا نے ان کا بنایا ہوا سب کچھ نگل لیا۔ جادوگر، جو نظر بندی کے ماہر تھے، فوراً سمجھ گئے کہ یہ کوئی شعبدہ نہیں۔
+    ayah: 20:70
+- episode: the-sea
+  title: سمندر کا پھٹنا
+  panels:
+  - art:
+      layers:
+      - /art/musa/20/bg.svg
+      - /art/musa/20/mid.svg
+      - /art/musa/20/fg.svg
+      alt: چاند کی روشنی میں گٹھڑیاں اٹھائے چلتے لوگوں کی لمبی قطار۔
+      prompt: A long column of faceless travellers with bundles and animals walking out of a city under a full moon, small scale against a huge night sky.
+    shape: wide
+    narration:
+    - پھر اللہ نے موسیٰؑ کو حکم دیا کہ بنی اسرائیل کو رات کے وقت مصر سے نکال لے جائیں۔
+    ayah: '26:52'
+  - art:
+      layers:
+      - /art/musa/21/bg.svg
+      - /art/musa/21/mid.svg
+      - /art/musa/21/fg.svg
+      alt: صبح کے وقت ساحل، اور پیچھے سے آتی رتھوں کی گرد۔
+      prompt: A sea shore at sunrise, the sea ahead, a huge dust cloud with chariots and spears approaching from the desert behind, trapped feeling.
+    shape: wide
+    narration:
+    - طلوعِ آفتاب کے وقت وہ سمندر تک پہنچے۔ پیچھے گرد کا ایک بادل اٹھ رہا تھا — فرعون اور اس کا پورا لشکر۔
+    ayah: 26:61-62
+  - art:
+      layers:
+      - /art/musa/22/bg.svg
+      - /art/musa/22/mid.svg
+      - /art/musa/22/fg.svg
+      alt: سمندر دو بلند دیواروں میں بٹا ہوا اور بیچ میں خشک راستہ۔
+      prompt: The sea split into two colossal towering walls of water like mountains, a dry seabed path between them, fish visible inside the water walls, light pouring down.
+    shape: tall
+    narration:
+    - موسیٰؑ نے اپنا عصا سمندر پر مارا۔
+    ayah: 26:63
+  - art:
+      layers:
+      - /art/musa/23/bg.svg
+      - /art/musa/23/mid.svg
+      - /art/musa/23/fg.svg
+      alt: آپس میں ٹکراتی لہریں اور پانی کی سطح پر تیرتا سنہرا تاج۔
+      prompt: Massive waves crashing together, broken chariot wheels sinking, a golden crown floating on the churning surface, stormy light.
+    narration:
+    - وہ خشک راستے سے پار ہو گئے۔ فرعون اور اس کا لشکر بھی پیچھے اترا — اور سمندر ان پر آ ملا۔
+    - ڈوبتے ہوئے فرعون نے کہا کہ وہ ایمان لایا۔ مگر اب بہت دیر ہو چکی تھی۔
+    ayah: 10:92
+- episode: the-calf
+  title: تختیاں اور بچھڑا
+  panels:
+  - art:
+      layers:
+      - /art/musa/24/bg.svg
+      - /art/musa/24/mid.svg
+      - /art/musa/24/fg.svg
+      alt: بادلوں سے اوپر پہاڑ کی چوٹی پر روشن پتھر کی دو تختیاں۔
+      prompt: Two stone tablets glowing with light on a mountain summit above the clouds, forty-night starry sky fading into dawn.
+    narration:
+    - موسیٰؑ چالیس راتوں کے لیے اپنے رب سے ملاقات کو پہاڑ پر گئے، اور قوم پر ہارونؑ کو اپنا جانشین بنا گئے۔
+    - وہ تختیاں لے کر لوٹے — ہدایت اور رحمت۔
+    ayah: 7:145
+  - art:
+      layers:
+      - /art/musa/25/bg.svg
+      - /art/musa/25/mid.svg
+      - /art/musa/25/fg.svg
+      alt: صحرائی خیموں کے بیچ چمکتا ہوا سنہرا بچھڑا۔
+      prompt: A golden calf statue on a stone plinth in the middle of a desert tent camp, faceless crowd around it, ominous glinting light.
+    narration:
+    - مگر ان کی غیر موجودگی میں سامری نامی ایک شخص نے لوگوں کا سونا جمع کیا اور اس سے ایک بچھڑا ڈھال دیا جس سے گائے کی سی آواز نکلتی تھی۔
+    ayah: 20:88
+  - art:
+      layers:
+      - /art/musa/26/bg.svg
+      - /art/musa/26/mid.svg
+      - /art/musa/26/fg.svg
+      alt: طلوعِ آفتاب کے وقت پُرسکون سمندر پر اڑتی راکھ۔
+      prompt: Calm sea at sunrise, grey ashes drifting on the wind over the water, peaceful hopeful light breaking through clouds.
+    narration:
+    - موسیٰؑ غم اور غصے کے عالم میں واپس آئے۔ بچھڑے کو جلا دیا گیا اور اس کی راکھ سمندر میں بکھیر دی گئی۔
+    - اور پھر بھی، جو اللہ کی طرف پلٹ آئے، ان کے لیے مغفرت کا دروازہ کھلا رہا۔
+    ayah: 7:153
+lessons:
+- فرعون جس بچے سے سب سے زیادہ ڈرتا تھا، وہ اسی کے محل میں پلا۔ اللہ کی تدبیر کے آگے کوئی تدبیر نہیں چلتی۔
+- جب موسیٰؑ سے غلطی ہوئی تو وہ فوراً اپنے رب کی طرف پلٹے اور معافی مانگی۔
+- ”ہرگز نہیں، میرا رب میرے ساتھ ہے، وہ ضرور میری رہنمائی کرے گا۔“ جب کوئی راستہ نظر نہ آئے تب بھی اللہ پر بھروسا رکھیں۔
+- جادوگر، جو فریبِ نظر کے ماہر تھے، سچ کو دیکھتے ہی سب سے پہلے پہچان گئے۔
+- بڑی غلطی کے بعد بھی توبہ کا دروازہ کھلا رہتا ہے۔
+sources:
+- 'قرآن مجید: سورۂ طٰہٰ (۲۰)، القصص (۲۸)، الشعراء (۲۶)، الاعراف (۷)، یونس (۱۰)، النازعات (۷۹)'
+- ابن کثیر، تفسیر القرآن العظیم — مذکورہ آیات کی تفسیر
+- ابن کثیر، قصص الانبیاء
+note: وہ تفصیلات جو قرآن یا صحیح احادیث میں نہیں ملتیں (نام، تاریخیں، اسرائیلی روایات) اس کہانی میں شامل نہیں کی گئیں۔
