@@ -46,3 +46,16 @@ tool and save each part separately.
 
 Export as **WebP, quality ~80**. Put files in `public/art/<prophet-id>/<panel-number>/` and update
 the `layers` paths in the story YAML. The SVG placeholders can then be deleted.
+
+## Workflow (prompt sheet → import)
+
+1. `npm run prompts -- musa` writes `docs/prompts/musa.md`: every slot (cover, 01…) with its size and the
+   full prompt (panel prompt + shared style), ready to paste into the image tool.
+2. Generate **one flat image per slot** and name it after the slot: `cover.png`, `01.png`, `02.jpg` …
+   Optional: a transparent cut-out of the closest details as `07-fg.png` adds a second parallax layer.
+3. Put the files in `incoming/musa/` and run `npm run import-art -- musa incoming/musa`. It:
+   - crops to the slot's shape (cover: centre crop; panels: crop around the most detailed area) and resizes;
+   - writes `public/art/musa/<slot>/full.webp` (+ `fg.webp`, `thumb.webp`, and `og.jpg` for the cover's link preview);
+   - points `layers` at the new files in **every** locale's YAML. Slots without an image keep their placeholders.
+4. A panel with one image gets a slow push-in while scrolling instead of layered parallax.
+5. Check each image against the content rules above before committing it.

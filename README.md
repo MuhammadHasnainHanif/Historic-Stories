@@ -29,6 +29,8 @@ npm run build      # static site in dist/, deploy to Netlify, Vercel, Cloudflare
 | `src/pages/og/[id].png.ts` | Social preview images generated at build time. |
 | `src/i18n/ui.ts` | Interface text in the three languages. |
 | `scripts/make-placeholders.mjs` | Generates the temporary SVG art. |
+| `scripts/prompt-sheet.mjs` | `npm run prompts -- <id>`: builds the ready-to-paste image prompt sheet in `docs/prompts/`. |
+| `scripts/import-art.mjs` | `npm run import-art -- <id> incoming/<id>`: fits generated images into the story. |
 | `docs/art-style.md` | Rules and prompts for the AI artwork. |
 
 ## Adding a story
@@ -37,7 +39,7 @@ npm run build      # static site in dist/, deploy to Netlify, Vercel, Cloudflare
 2. Each chapter’s `episode` must be an episode id from `src/data/prophets.ts`. The build fails if it isn’t.
 3. Give a Qur’an reference as `ayah: "20:12"`. The Arabic text and the translation are filled in automatically:
    Saheeh International for English, Maududi for Urdu.
-4. Create the art following `docs/art-style.md`.
+4. Create the art following `docs/art-style.md` (prompt sheet → generate → `npm run import-art`).
 5. For a translation, add `src/content/stories/ur/<prophet-id>.yaml` (same structure). Until a translation
    exists, the Urdu and Arabic pages show the English narration with a notice. The interface,
    chapter titles and Qur’an verses are already localised.

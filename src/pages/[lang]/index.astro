@@ -24,7 +24,7 @@ const items: TimelineItem[] = prophets.map((p) => {
     honorific: honorific(p, locale),
     hook: lt(p.hook, locale),
     url: story ? storyPath(locale, p.id) : null,
-    thumb: story ? story.data.cover.layers.slice(0, 2) : null,
+    thumb: story ? story.data.cover.layers.slice(0, 2).map((src) => src.replace(/full\.webp$/, 'thumb.webp')) : null,
     episodes: p.episodes.map((e) => ({ id: e.id, title: lt(e.title, locale) })),
   };
 });

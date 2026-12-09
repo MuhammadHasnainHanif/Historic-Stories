@@ -18,7 +18,7 @@ export function initReader() {
     const depth = Number(layer.dataset.depth ?? 0);
     gsap.to(layer, {
       yPercent: 6 + depth * 10,
-      scale: 1 + depth * 0.06,
+      scale: 1 + (depth || (document.querySelectorAll('.hero-layer').length === 1 ? 1.5 : 0)) * 0.06,
       ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
     });
@@ -30,11 +30,14 @@ export function initReader() {
 
   // Panels: each layer moves at its own speed → depth.
   gsap.utils.toArray<HTMLElement>('.panel').forEach((panel) => {
-    panel.querySelectorAll<HTMLElement>('.layer').forEach((layer) => {
+    const layers = panel.querySelectorAll<HTMLElement>('.layer');
+    layers.forEach((layer) => {
       const depth = Number(layer.dataset.depth ?? 0);
-      const travel = [3, 7, 12][depth] ?? 12;
-      gsap.fromTo(layer, { yPercent: -travel }, {
-        yPercent: travel, ease: 'none',
+      // A single flat image gets a slow push-in instead, so it still feels alive.
+      const solo = layers.length === 1;
+      const travel = solo ? 5 : [3, 7, 12][depth] ?? 12;
+      gsap.fromTo(layer, { yPercent: -travel, scale: 1 }, {
+        yPercent: travel, scale: solo ? 1.08 : 1, ease: 'none',
         scrollTrigger: { trigger: panel, start: 'top bottom', end: 'bottom top', scrub: true },
       });
     });
